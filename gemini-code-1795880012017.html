@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шинэ Жил 2027 🎄✨</title>
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #0b192c, #1e3e62, #0f2027);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --accent: #ff4b2b;
+            --gold: #ffd700;
+            --admin-color: #00e676;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background: var(--bg-grad);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        /* Дээд хэсэг & Админ товч */
+        .top-bar {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            z-index: 10;
+        }
+        .admin-badge {
+            background: rgba(0, 230, 118, 0.2);
+            border: 1px solid var(--admin-color);
+            color: var(--admin-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* Навигац цэс */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 18px;
+            z-index: 10;
+            max-width: 480px;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--gold);
+            color: #0b192c;
+            font-weight: bold;
+            border-color: var(--gold);
+        }
+        .tab-btn.admin-tab {
+            border-color: var(--admin-color);
+            color: var(--admin-color);
+        }
+        .tab-btn.admin-tab.active {
+            background: var(--admin-color);
+            color: #000;
+        }
+
+        /* Үндсэн карт */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 22px 18px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            z-index: 10;
+            text-align: center;
+        }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--gold); margin-bottom: 10px; font-size: 1.35rem; }
+        h3.admin-h3 { color: var(--admin-color); font-size: 1.05rem; margin: 15px 0 8px; text-align: left; border-bottom: 1px solid rgba(0,230,118,0.3); padding-bottom: 4px; }
+        p.sub { font-size: 0.88rem; color: #d0e8f2; margin-bottom: 15px; line-height: 1.4; }
+
+        /* Форм элементүүд */
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 9px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        input::placeholder, textarea::placeholder { color: #aaa; }
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 4px;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.35);
+        }
+        .btn-admin {
+            background: linear-gradient(45deg, #00c853, #00e676);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+            margin-top: 8px;
+        }
+        .btn:active { transform: scale(0.97); }
+
+        /* 1. Тоолуур */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        .time-box span { display: block; font-size: 1.4rem; font-weight: bold; color: #ff6b6b; }
+        .time-box small { font-size: 0.7rem; color: #ccc; }
+        .greeting-card {
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px dashed var(--gold);
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* 2. Secret Santa */
+        .result-list { text-align: left; margin-top: 15px; }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .reveal-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 3. Азын хүрд / Мэргэ */
+        .wheel-box {
+            font-size: 3.5rem;
+            margin: 12px 0;
+            transition: transform 1s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            display: inline-block;
+        }
+        .fortune-result {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 14px;
+            margin-top: 14px;
+            color: var(--gold);
+            font-weight: 500;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 4. Хүслийн жагсаалт */
+        .wish-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.25);
+            padding: 10px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .wish-item img {
+            width: 55px;
+            height: 55px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #222;
+        }
+        .wish-info { flex: 1; }
+        .wish-info h4 { font-size: 0.95rem; color: #fff; }
+        .wish-info span { font-size: 0.85rem; color: var(--gold); }
+        .del-btn { background: none; border: none; color: #ff6b6b; font-size: 1.1rem; cursor: pointer; padding: 4px; }
+
+        /* Админ жагсаалт */
+        .admin-list-item {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: #16293d;
+            border: 1px solid var(--admin-color);
+            padding: 22px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+        }
+
+        /* Цас */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span style="font-weight: bold; color: var(--gold);">🎄 NEW YEAR 2027</span>
+        <button class="admin-badge" id="admin-status-btn" onclick="openAdminModal()">🔒 Админ</button>
+    </div>
+
+    <div class="nav-tabs" id="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('card-sec', this)">🎄 Мэндчилгээ</button>
+        <button class="tab-btn" onclick="switchTab('santa-sec', this)">🎅 Нууц Санта</button>
+        <button class="tab-btn" onclick="switchTab('fortune-sec', this)">🎡 2027 Мэргэ</button>
+        <button class="tab-btn" onclick="switchTab('wish-sec', this)">🎁 Хүсэл</button>
+        <button class="tab-btn admin-tab" id="admin-nav-btn" style="display:none;" onclick="switchTab('admin-sec', this)">👑 Админ Самбар</button>
+    </div>
+
+    <div class="container">
+        <!-- 1. МЭНДЧИЛГЭЭ & ТООЛУУР -->
+        <div id="card-sec" class="section active">
+            <h2>✨ Шинэ Жилийн Мэнд! ✨</h2>
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><small>Өдөр</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Цаг</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Минут</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Секунд</small></div>
+            </div>
+
+            <div class="greeting-card">
+                <h3 id="display-to" style="color:#ffd700; margin-bottom:6px;">Хайрт чамдаа ❤️</h3>
+                <p id="display-msg" style="font-size:0.95rem; line-height:1.5;">Ирж буй 2027 он танд инээд хөөр, аз жаргал, хамгийн сайхан бүхнийг авчрах болтугай!</p>
+            </div>
+
+            <input type="text" id="input-to" placeholder="Хэнд илгээх вэ? (Жишээ нь: Найз Бат-д)" oninput="updateCard()">
+            <textarea id="input-msg" rows="2" placeholder="Мэндчилгээний үгээ бичээрэй..." oninput="updateCard()"></textarea>
+            <button class="btn" onclick="copyShareLink('card')">🔗 Мэндчилгээний линк хуулах</button>
+        </div>
+
+        <!-- 2. НУУЦ САНТА -->
+        <div id="santa-sec" class="section">
+            <h2>🎅 Нууц Санта Сугалаа</h2>
+            <p class="sub">Оролцогчдын нэрсийг мөр бүрт бичээд сугалааг эхлүүлээрэй.</p>
+            <textarea id="santa-names" rows="4" placeholder="Болд&#10;Сарнай&#10;Тэмүүлэн&#10;Номин"></textarea>
+            <button class="btn" onclick="drawSanta()">🎲 Сугалаа татах</button>
+            <div id="santa-results" class="result-list"></div>
+        </div>
+
+        <!-- 3. 2027 АЗЫН ХҮРД / МЭРГЭ -->
+        <div id="fortune-sec" class="section">
+            <h2>🎡 2027 оны Азын Мэргэ</h2>
+            <p class="sub">Нэрээ бичээд хүрдийг эргүүлж 2027 оны өнгөө тодорхойлоорой!</p>
+            <input type="text" id="fortune-name" placeholder="Таны нэр...">
+            <div class="wheel-box" id="wheel-icon">🎁</div>
+            <button class="btn" onclick="spinFortune()">✨ Хүрд эргүүлэх</button>
+            <div id="fortune-output" class="fortune-result">Таны 2027 оны мэргэ энд гарч ирнэ...</div>
+        </div>
+
+        <!-- 4. ХҮСЛИЙН ЖАГСААЛТ -->
+        <div id="wish-sec" class="section">
+            <h2>🎁 Хүслийн Жагсаалт</h2>
+            <p class="sub">Авахыг хүсэж буй бэлэгнүүдийн жагсаалт.</p>
+            <div id="wish-form-area">
+                <input type="text" id="wish-title" placeholder="Бэлэгний нэр (Жишээ: AirPods Pro)">
+                <input type="text" id="wish-price" placeholder="Үнэ (Жишээ: 650,000₮)">
+                <input type="url" id="wish-img" placeholder="Зургийн линк (Заавал биш)">
+                <button class="btn" onclick="addWish()">➕ Жагсаалтад нэмэх</button>
+            </div>
+            
+            <div id="wish-list-container" style="margin-top:15px;"></div>
+            <button class="btn btn-secondary" onclick="copyShareLink('wish')">🔗 Жагсаалтын линк хуулах</button>
+        </div>
+
+        <!-- 5. АДМИН САМБАР -->
+        <div id="admin-sec" class="section">
+            <h2 style="color: var(--admin-color);">👑 Админ Удирдлага</h2>
+            <p class="sub">Эндээс та бүх тохиргоог өөрийн хүссэнээр өөрчилнө.</p>
+
+            <!-- Азын мэргэ нэмэх & засах -->
+            <h3 class="admin-h3">1. 2027 Мэргэний үгс удирдах</h3>
+            <div style="display:flex; gap:6px;">
+                <input type="text" id="new-fortune-text" placeholder="Шинэ мэргэний үг бичих...">
+                <button class="btn btn-admin" style="width:auto; padding:0 16px; margin-bottom:9px;" onclick="adminAddFortune()">Нэмэх</button>
+            </div>
+            <div id="admin-fortunes-list"></div>
+
+            <!-- Тусгай хүнд зориулсан мэргэ тааруулах -->
+            <h3 class="admin-h3">2. Хүний нэр дээр мэргэ тааруулах (Rigged)</h3>
+            <input type="text" id="rig-name" placeholder="Хүний нэр (Жишээ: Болд)">
+            <input type="text" id="rig-text" placeholder="Энэ хүнд буух мэргэ...">
+            <button class="btn btn-admin" onclick="adminAddRigged()">🎯 Тусгай мэргэ хадгалах</button>
+            <div id="admin-rigged-list" style="margin-top:8px;"></div>
+
+            <!-- Нууц Сантагийн бүх үр дүнг харах & засах -->
+            <h3 class="admin-h3">3. Нууц Санта Админ Хяналт</h3>
+            <p style="font-size:0.8rem; color:#ccc; text-align:left; margin-bottom:8px;">Сүүлд татагдсан сугалааны нууц үр дүнг энд шууд харна:</p>
+            <div id="admin-santa-monitor" class="result-list"></div>
+
+            <!-- Админ нууц үг солих -->
+            <h3 class="admin-h3">4. Админ нууц үг солих</h3>
+            <div style="display:flex; gap:6px;">
+                <input type="text" id="new-admin-pass" placeholder="Шинэ нууц үг...">
+                <button class="btn btn-admin" style="width:auto; padding:0 16px; margin-bottom:9px;" onclick="changeAdminPass()">Солих</button>
+            </div>
+            <button class="btn btn-secondary" onclick="logoutAdmin()">🚪 Админ горимоос гарах</button>
+        </div>
+    </div>
+
+    <!-- Админ нэвтрэх цонх -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <h3 style="color:var(--admin-color); margin-bottom:10px;">👑 Админ Нэвтрэх</h3>
+            <p style="font-size:0.85rem; color:#ccc; margin-bottom:12px;">Анхны нууц үг: <b>2027</b></p>
+            <input type="password" id="admin-pass-input" placeholder="Нууц үгээ оруулна уу...">
+            <button class="btn btn-admin" onclick="checkAdminLogin()">Нэвтрэх</button>
+            <button class="btn btn-secondary" onclick="closeAdminModal()">Хаах</button>
+        </div>
+    </div>
+
+    <script>
+        // Өгөгдөл хадгалах сан (LocalStorage)
+        let isAdmin = false;
+        let adminPass = localStorage.getItem('ny_admin_pass') || '2027';
+        
+        let fortunes = JSON.parse(localStorage.getItem('ny_fortunes')) || [
+            "✈️ 2027 онд мөрөөдлийн улс руугаа аялах тийз гарт тань орно!",
+            "💰 Санхүүгийн хувьд гэнэтийн орлого, амжилт дагуулсан баян жил болно!",
+            "❤️ Хайр дурлал, халуун дулаан учралаар дүүрэн гайхалтай он хүлээж байна!",
+            "🚀 Эхлүүлсэн бизнес, төсөл бүр тань хурдацтай өсөж, олны талархлыг хүлээнэ!",
+            "🏡 Шинэ байр, шинэ машин гээд томоохон хөрөнгө оруулалт хийх жил!",
+            "🌟 Эрүүл энх, эрч хүчээр дүүрэн байж, өөрийгөө цоо шинээр нээнэ!"
+        ];
+
+        let riggedFortunes = JSON.parse(localStorage.getItem('ny_rigged')) || {};
+        let wishes = JSON.parse(localStorage.getItem('ny_wishes')) || [];
+        let lastSantaPairs = [];
+
+        // Админ нэвтрэх логик
+        function openAdminModal() {
+            if (isAdmin) {
+                switchTab('admin-sec', document.getElementById('admin-nav-btn'));
+                return;
+            }
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
+        function closeAdminModal() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+        function checkAdminLogin() {
+            const input = document.getElementById('admin-pass-input').value;
+            if (input === adminPass) {
+                isAdmin = true;
+                closeAdminModal();
+                document.getElementById('admin-pass-input').value = '';
+                document.getElementById('admin-nav-btn').style.display = 'inline-block';
+                document.getElementById('admin-status-btn').innerText = '👑 Админ (Идэвхтэй)';
+                renderAdminPanel();
+                renderWishes();
+                switchTab('admin-sec', document.getElementById('admin-nav-btn'));
+            } else {
+                alert("Нууц үг буруу байна!");
+            }
+        }
+        function logoutAdmin() {
+            isAdmin = false;
+            document.getElementById('admin-nav-btn').style.display = 'none';
+            document.getElementById('admin-status-btn').innerText = '🔒 Админ';
+            switchTab('card-sec', document.querySelectorAll('.tab-btn')[0]);
+            renderWishes();
+        }
+        function changeAdminPass() {
+            const np = document.getElementById('new-admin-pass').value.trim();
+            if (!np) return alert("Шинэ нууц үг бичнэ үү!");
+            adminPass = np;
+            localStorage.setItem('ny_admin_pass', adminPass);
+            document.getElementById('new-admin-pass').value = '';
+            alert("Админ нууц үг амжилттай солигдлоо!");
+        }
+
+        // Цэс шилжүүлэх
+        function switchTab(secId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // 1. Тоолуур
+        const targetDate = new Date("January 1, 2027 00:00:00").getTime();
+        setInterval(() => {
+            const diff = targetDate - new Date().getTime();
+            if (diff > 0) {
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        function updateCard() {
+            const toVal = document.getElementById('input-to').value;
+            const msgVal = document.getElementById('input-msg').value;
+            document.getElementById('display-to').innerText = toVal || "Хайрт чамдаа ❤️";
+            document.getElementById('display-msg').innerText = msgVal || "Ирж буй 2027 он танд инээд хөөр, аз жаргал, хамгийн сайхан бүхнийг авчрах болтугай!";
+        }
+
+        // 2. Нууц Санта
+        function drawSanta() {
+            const raw = document.getElementById('santa-names').value;
+            const names = raw.split('\n').map(n => n.trim()).filter(n => n !== "");
+            if (names.length < 2) return alert("Хамгийн багадаа 2 хүний нэр оруулна уу!");
+            
+            let receivers = [...names];
+            let valid = false;
+            while (!valid) {
+                receivers.sort(() => Math.random() - 0.5);
+                valid = names.every((giver, i) => giver !== receivers[i]);
+            }
+            
+            lastSantaPairs = names.map((giver, i) => ({ giver, receiver: receivers[i] }));
+            renderSantaResults();
+            renderAdminPanel();
+        }
+
+        function renderSantaResults() {
+            const resDiv = document.getElementById('santa-results');
+            resDiv.innerHTML = "";
+            lastSantaPairs.forEach((pair) => {
+                const item = document.createElement('div');
+                item.className = 'result-item';
+                item.innerHTML = `
+                    <span>🎅 <b>${pair.giver}</b></span>
+                    <button class="reveal-btn" onclick="this.innerText='🎁 ${pair.receiver}'">Хэнд өгөхийг харах</button>
+                `;
+                resDiv.appendChild(item);
+            });
+        }
+
+        // 3. 2027 Мэргэ
+        let rotation = 0;
+        function spinFortune() {
+            const rawName = document.getElementById('fortune-name').value.trim();
+            const name = rawName || "Танд";
+            const wheel = document.getElementById('wheel-icon');
+            rotation += 720 + Math.floor(Math.random() * 360);
+            wheel.style.transform = `rotate(${rotation}deg)`;
+            
+            const out = document.getElementById('fortune-output');
+            out.innerText = "Хүрд эргэж байна...";
+            setTimeout(() => {
+                // Админ тусгайлан тохируулсан нэр мөн эсэхийг шалгах
+                const lowerKey = Object.keys(riggedFortunes).find(k => k.toLowerCase() === rawName.toLowerCase());
+                let pick = "";
+                if (lowerKey) {
+                    pick = riggedFortunes[lowerKey];
+                } else {
+                    pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+                }
+                out.innerText = `${name}: ${pick}`;
+            }, 900);
+        }
+
+        // 4. Хүслийн жагсаалт
+        function addWish() {
+            const title = document.getElementById('wish-title').value.trim();
+            const price = document.getElementById('wish-price').value.trim();
+            const img = document.getElementById('wish-img').value.trim() || "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=150&q=80";
+            if (!title) return alert("Бэлэгний нэрийг оруулна уу!");
+            
+            wishes.push({ title, price: price || "Үнэ тодорхойгүй", img });
+            localStorage.setItem('ny_wishes', JSON.stringify(wishes));
+            document.getElementById('wish-title').value = "";
+            document.getElementById('wish-price').value = "";
+            document.getElementById('wish-img').value = "";
+            renderWishes();
+        }
+
+        function removeWish(index) {
+            wishes.splice(index, 1);
+            localStorage.setItem('ny_wishes', JSON.stringify(wishes));
+            renderWishes();
+        }
+
+        function renderWishes() {
+            const container = document.getElementById('wish-list-container');
+            container.innerHTML = "";
+            wishes.forEach((w, idx) => {
+                container.innerHTML += `
+                    <div class="wish-item">
+                        <img src="${w.img}" alt="gift">
+                        <div class="wish-info">
+                            <h4>${w.title}</h4>
+                            <span>${w.price}</span>
+                        </div>
+                        <button class="del-btn" onclick="removeWish(${idx})">✕</button>
+                    </div>
+                `;
+            });
+        }
+
+        // АДМИН УДИРДЛАГЫН ФУНКЦҮҮД
+        function renderAdminPanel() {
+            // Мэргэний жагсаалт
+            const fList = document.getElementById('admin-fortunes-list');
+            fList.innerHTML = "";
+            fortunes.forEach((f, idx) => {
+                fList.innerHTML += `
+                    <div class="admin-list-item">
+                        <span>${f}</span>
+                        <button class="del-btn" onclick="adminDelFortune(${idx})">✕</button>
+                    </div>
+                `;
+            });
+
+            // Тусгай тааруулсан мэргэ
+            const rList = document.getElementById('admin-rigged-list');
+            rList.innerHTML = "";
+            Object.entries(riggedFortunes).forEach(([k, v]) => {
+                rList.innerHTML += `
+                    <div class="admin-list-item">
+                        <span><b>${k}:</b> ${v}</span>
+                        <button class="del-btn" onclick="adminDelRigged('${k}')">✕</button>
+                    </div>
+                `;
+            });
+
+            // Нууц Санта админ хяналт
+            const sMon = document.getElementById('admin-santa-monitor');
+            if (lastSantaPairs.length === 0) {
+                sMon.innerHTML = "<p style='font-size:0.8rem; color:#888;'>Одоогоор сугалаа татагдаагүй байна.</p>";
+            } else {
+                sMon.innerHTML = lastSantaPairs.map(p => `
+                    <div class="admin-list-item">
+                        <span>🎅 <b>${p.giver}</b> ➡️ 🎁 <b>${p.receiver}</b></span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function adminAddFortune() {
+            const txt = document.getElementById('new-fortune-text').value.trim();
+            if (!txt) return;
+            fortunes.push(txt);
+            localStorage.setItem('ny_fortunes', JSON.stringify(fortunes));
+            document.getElementById('new-fortune-text').value = "";
+            renderAdminPanel();
+        }
+        function adminDelFortune(idx) {
+            fortunes.splice(idx, 1);
+            localStorage.setItem('ny_fortunes', JSON.stringify(fortunes));
+            renderAdminPanel();
+        }
+        function adminAddRigged() {
+            const name = document.getElementById('rig-name').value.trim();
+            const txt = document.getElementById('rig-text').value.trim();
+            if (!name || !txt) return alert("Нэр болон мэргийг бичнэ үү!");
+            riggedFortunes[name] = txt;
+            localStorage.setItem('ny_rigged', JSON.stringify(riggedFortunes));
+            document.getElementById('rig-name').value = "";
+            document.getElementById('rig-text').value = "";
+            renderAdminPanel();
+        }
+        function adminDelRigged(key) {
+            delete riggedFortunes[key];
+            localStorage.setItem('ny_rigged', JSON.stringify(riggedFortunes));
+            renderAdminPanel();
+        }
+
+        // Линкээр хуваалцах
+        function copyShareLink(type) {
+            const url = new URL(window.location.href.split('#')[0]);
+            if (type === 'card') {
+                const to = encodeURIComponent(document.getElementById('display-to').innerText);
+                const msg = encodeURIComponent(document.getElementById('display-msg').innerText);
+                url.hash = `tab=card&to=${to}&msg=${msg}`;
+            } else if (type === 'wish') {
+                if (wishes.length === 0) return alert("Эхлээд жагсаалтад бэлэг нэмнэ үү!");
+                const data = encodeURIComponent(JSON.stringify(wishes));
+                url.hash = `tab=wish&data=${data}`;
+            }
+            navigator.clipboard.writeText(url.toString()).then(() => {
+                alert("Линк хуулагдлаа! Найз руугаа явуулаарай 🎄✨");
+            });
+        }
+
+        // Хуудас ачаалахад
+        window.onload = () => {
+            renderWishes();
+            const hash = window.location.hash.substring(1);
+            if (!hash) return;
+            const params = new URLSearchParams(hash);
+            if (params.get('tab') === 'card') {
+                if (params.get('to')) document.getElementById('display-to').innerText = decodeURIComponent(params.get('to'));
+                if (params.get('msg')) document.getElementById('display-msg').innerText = decodeURIComponent(params.get('msg'));
+            } else if (params.get('tab') === 'wish' && params.get('data')) {
+                try {
+                    wishes = JSON.parse(decodeURIComponent(params.get('data')));
+                    renderWishes();
+                    switchTab('wish-sec', document.querySelectorAll('.tab-btn')[3]);
+                } catch(e) {}
+            }
+        };
+
+        // Цас оруулах
+        function createSnowflake() {
+            const snow = document.createElement("div");
+            snow.classList.add("snowflake");
+            snow.innerText = "❄";
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+            snow.style.opacity = Math.random();
+            snow.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 6000);
+        }
+        setInterval(createSnowflake, 250);
+    </script>
+</body>
+</html>
